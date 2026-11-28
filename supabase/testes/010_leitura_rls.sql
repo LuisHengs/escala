@@ -145,8 +145,13 @@ begin
   perform set_config('request.jwt.claims',
     json_build_object('sub', v_ana, 'role', 'authenticated')::text, true);
   set local role authenticated;
-  update public.perfis set papel = 'admin' where id = v_ana;
-  get diagnostics v_linhas = row_count;
+  begin
+    update public.perfis set papel = 'admin' where id = v_ana;
+    get diagnostics v_linhas = row_count;
+  exception
+    when insufficient_privilege then
+      v_linhas := 0; -- negar por permissão de tabela também vale
+  end;
   reset role;
 
   select papel into v_papel from public.perfis where id = v_ana;
@@ -178,8 +183,13 @@ begin
   perform set_config('request.jwt.claims',
     json_build_object('sub', v_ana, 'role', 'authenticated')::text, true);
   set local role authenticated;
-  delete from public.escalacoes where id = v_esc;
-  get diagnostics v_linhas = row_count;
+  begin
+    delete from public.escalacoes where id = v_esc;
+    get diagnostics v_linhas = row_count;
+  exception
+    when insufficient_privilege then
+      v_linhas := 0; -- negar por permissão de tabela também vale
+  end;
   reset role;
 
   if v_linhas <> 0

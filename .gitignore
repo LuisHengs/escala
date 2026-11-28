@@ -1,3 +1,4 @@
+**/env.prod.json
 **/env.json
 supabase/scripts/admin.sql
 **/.dart_tool/
