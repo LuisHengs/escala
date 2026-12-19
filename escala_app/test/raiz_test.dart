@@ -1,4 +1,5 @@
 import 'package:escala_app/data/escala_repository.dart';
+import 'package:escala_app/telas/minha_escala_page.dart';
 import 'package:escala_app/telas/raiz.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,7 +51,7 @@ void main() {
     await montar(t);
     repo.emitir(EstadoAcesso.membro);
     await t.pump();
-    expect(find.text('Minha escala'), findsOneWidget);
+    expect(find.byType(MinhaEscalaPage), findsOneWidget);
   });
 
   testWidgets(
@@ -74,7 +75,7 @@ void main() {
 
     repo.emitir(EstadoAcesso.membro);
     await t.pump();
-    expect(find.text('Minha escala'), findsOneWidget);
+    expect(find.byType(MinhaEscalaPage), findsOneWidget);
     expect(find.text('Entrar com Google'), findsNothing);
   });
 
@@ -82,24 +83,26 @@ void main() {
     await montar(t);
     repo.emitir(EstadoAcesso.membro);
     await t.pump();
+    await t.tap(find.byTooltip('Conta'));
+    await t.pumpAndSettle();
     await t.tap(find.text('Sair'));
     await t.pump();
     expect(repo.chamadasSair, 1);
   });
 
-  testWidgets('R10: o administrador vê o botão Administração', (t) async {
+  testWidgets('R10: o administrador vê a aba Admin', (t) async {
     await montar(t);
     repo.emitir(EstadoAcesso.administrador);
     await t.pump();
-    expect(find.text('Minha escala'), findsOneWidget);
-    expect(find.text('Administração'), findsOneWidget);
+    expect(find.byType(MinhaEscalaPage), findsOneWidget);
+    expect(find.text('Admin'), findsOneWidget);
   });
 
-  testWidgets('R11: o membro comum NÃO vê o botão Administração', (t) async {
+  testWidgets('R11: o membro comum NÃO vê a aba Admin', (t) async {
     await montar(t);
     repo.emitir(EstadoAcesso.membro);
     await t.pump();
-    expect(find.text('Administração'), findsNothing);
+    expect(find.text('Admin'), findsNothing);
   });
 
   testWidgets('R9: ao resgatar o convite, a tela troca para Minha escala', (
@@ -118,7 +121,7 @@ void main() {
     await t.tap(find.text('Continuar'));
     await t.pumpAndSettle();
 
-    expect(find.text('Minha escala'), findsOneWidget);
+    expect(find.byType(MinhaEscalaPage), findsOneWidget);
     expect(find.text('Código do convite'), findsNothing);
   });
 
@@ -156,7 +159,7 @@ void main() {
     await t.tap(find.text('Tentar de novo'));
     await t.pump();
 
-    expect(find.text('Minha escala'), findsOneWidget);
+    expect(find.byType(MinhaEscalaPage), findsOneWidget);
     expect(find.text('Não foi possível verificar o seu acesso.'), findsNothing);
   });
 }

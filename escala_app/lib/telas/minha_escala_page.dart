@@ -4,11 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import '../data/escala_repository.dart';
 import '../data/item_escala.dart';
 import '../formatacao.dart';
-import 'admin_page.dart';
-import 'trocas_disponiveis_page.dart';
 import 'missas_abertas_page.dart';
 import '../mensagem_de_erro.dart';
 import '../data/mensagens.dart';
+import '../tema.dart';
+import 'cartao_de_missa.dart';
 
 /// As próximas missas de quem está logado, com a situação da presença, o
 /// botão de confirmar e o pedido de troca.
@@ -18,15 +18,10 @@ class MinhaEscalaPage extends StatefulWidget {
   /// A hora atual entra por parâmetro para os testes controlarem o prazo.
   final DateTime Function() agora;
 
-  /// Quem é administrador vê o botão da área de administração. O app só
-  /// esconde o botão: quem protege as funções de verdade é o banco.
-  final bool administrador;
-
   const MinhaEscalaPage({
     super.key,
     required this.repositorio,
     this.agora = DateTime.now,
-    this.administrador = false,
   });
 
   @override
@@ -148,24 +143,6 @@ class _MinhaEscalaPageState extends State<MinhaEscalaPage> {
     );
   }
 
-  void _abrirAdministracao() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => AdminPage(repositorio: widget.repositorio),
-      ),
-    );
-  }
-
-  Future<void> _abrirTrocas() async {
-    // Aceitar uma troca muda a escala: ao voltar, ela é recarregada.
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => TrocasDisponiveisPage(repositorio: widget.repositorio),
-      ),
-    );
-    if (mounted) _recarregar();
-  }
-
   Future<void> _abrirMissasAbertas() async {
     // Entrar numa escala muda a minha escala: ao voltar, ela é recarregada.
     await Navigator.of(context).push(
@@ -189,25 +166,17 @@ class _MinhaEscalaPageState extends State<MinhaEscalaPage> {
       appBar: AppBar(
         title: const Text('Minha escala'),
         actions: [
-          if (widget.administrador)
-            TextButton(
-              onPressed: _abrirAdministracao,
-              child: const Text('Administração'),
-            ),
-          TextButton(
-            onPressed: _abrirTrocas,
-            child: const Text('Trocas abertas'),
-          ),
-          TextButton(
-            onPressed: widget.repositorio.sair,
-            child: const Text('Sair'),
+          PopupMenuButton<String>(
+            tooltip: 'Conta',
+            icon: const Icon(Icons.account_circle_outlined),
+            onSelected: (_) {
+              widget.repositorio.sair();
+            },
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: 'sair', child: Text('Sair')),
+            ],
           ),
         ],
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _abrirMissasAbertas,
-        icon: const Icon(Icons.event_available_outlined),
-        label: const Text('Missas abertas'),
       ),
       body: FutureBuilder<List<ItemEscala>>(
         future: _escala,
@@ -236,7 +205,7 @@ class _MinhaEscalaPageState extends State<MinhaEscalaPage> {
           return RefreshIndicator(
             onRefresh: _puxarParaAtualizar,
             child: ListView.builder(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
               itemCount: itens.length + 1,
               itemBuilder: (context, i) => i < itens.length
                   ? _cartao(context, itens[i])
@@ -313,64 +282,92 @@ class _MinhaEscalaPageState extends State<MinhaEscalaPage> {
     final passouDoPrazo = !widget.agora().isBefore(item.limiteParaConfirmar);
     // A missa já começou: o banco não aceita mais pedir troca nem sair.
     final emAndamento = !widget.agora().isBefore(item.inicio);
+    final confirmado = item.status == StatusPresenca.confirmado;
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    final rodape = <Widget>[
+      if (!confirmado) ...[
+        Row(
           children: [
-            Text(formatarDataMissa(item.inicio), style: estilos.titleMedium),
-            const SizedBox(height: 4),
-            Text('${item.local} · ${item.funcao}'),
-            if (item.trocaAberta)
-              const Padding(
-                padding: EdgeInsets.only(top: 8),
-                child: Chip(label: Text('Troca aberta')),
-              ),
-            const SizedBox(height: 12),
-            if (item.status == StatusPresenca.confirmado)
-              Text(
-                item.confirmadoComAtraso
-                    ? 'Confirmado (com atraso)'
-                    : 'Confirmado',
-              )
-            else ...[
-              FilledButton(
-                onPressed: ocupada ? null : () => _confirmar(item),
-                child: const Text('Confirmar presença'),
-              ),
-              const SizedBox(height: 4),
-              Text(
+            const Icon(Icons.schedule, size: 18, color: Cores.tinta2),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
                 passouDoPrazo
                     ? 'O prazo passou, mas você ainda pode confirmar.'
                     : 'Confirme até ${formatarDataMissa(item.limiteParaConfirmar)}',
-                style: estilos.bodySmall,
+                style: estilos.bodySmall?.copyWith(color: Cores.tinta2),
               ),
-            ],
-            const SizedBox(height: 8),
-            if (emAndamento)
-              const Chip(label: Text('Em andamento'))
-            else if (item.autoEscalada) ...[
-              Text('Você se escalou', style: estilos.bodySmall),
-              TextButton(
-                onPressed: ocupada ? null : () => _sairDaEscala(item),
-                child: const Text('Sair da escala'),
-              ),
-            ] else if (item.trocaAberta)
-              OutlinedButton(
-                onPressed: ocupada ? null : () => _cancelarPedido(item),
-                child: const Text('Cancelar pedido de troca'),
-              )
-            else
-              TextButton(
-                onPressed: ocupada ? null : () => _pedirTroca(item),
-                child: const Text('Pedir troca'),
-              ),
+            ),
           ],
         ),
-      ),
+        const SizedBox(height: 12),
+        FilledButton(
+          onPressed: ocupada ? null : () => _confirmar(item),
+          child: const Text('Confirmar presença'),
+        ),
+      ],
+    ];
+    if (!emAndamento) {
+      if (rodape.isNotEmpty) rodape.add(const SizedBox(height: 8));
+      if (item.autoEscalada) {
+        rodape.add(
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              'Você se escalou',
+              style: estilos.bodySmall?.copyWith(color: Cores.tinta2),
+            ),
+          ),
+        );
+        rodape.add(
+          OutlinedButton(
+            onPressed: ocupada ? null : () => _sairDaEscala(item),
+            child: const Text('Sair da escala'),
+          ),
+        );
+      } else if (item.trocaAberta) {
+        rodape.add(
+          OutlinedButton(
+            onPressed: ocupada ? null : () => _cancelarPedido(item),
+            child: const Text('Cancelar pedido de troca'),
+          ),
+        );
+      } else {
+        rodape.add(
+          OutlinedButton(
+            onPressed: ocupada ? null : () => _pedirTroca(item),
+            child: const Text('Pedir troca'),
+          ),
+        );
+      }
+    }
+
+    return CartaoDeMissa(
+      inicio: item.inicio,
+      local: item.local,
+      etiquetas: [
+        EtiquetaDeMissa(item.funcao),
+        if (item.trocaAberta)
+          const EtiquetaDeMissa(
+            'Troca aberta',
+            tom: TomDaEtiqueta.troca,
+            icone: Icons.swap_horiz,
+          ),
+        if (confirmado)
+          EtiquetaDeMissa(
+            item.confirmadoComAtraso ? 'Confirmado (com atraso)' : 'Confirmado',
+            tom: TomDaEtiqueta.ok,
+            icone: Icons.check,
+          ),
+        if (emAndamento)
+          const EtiquetaDeMissa('Em andamento', tom: TomDaEtiqueta.aviso),
+      ],
+      rodape: rodape.isEmpty
+          ? null
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: rodape,
+            ),
     );
   }
 }

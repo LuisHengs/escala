@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/escala_repository.dart';
 import 'convite_page.dart';
-import 'minha_escala_page.dart';
+import 'casa_page.dart';
 
 /// A tela que decide o que mostrar: login, convite ou a escala, conforme o
 /// estado de acesso da pessoa. Ela só conversa com o [EscalaRepository].
@@ -43,9 +43,9 @@ class _RaizState extends State<Raiz> {
           case EstadoAcesso.semPerfil:
             return ConvitePage(repositorio: widget.repositorio);
           case EstadoAcesso.membro:
-            return MinhaEscalaPage(repositorio: widget.repositorio);
+            return CasaPage(repositorio: widget.repositorio);
           case EstadoAcesso.administrador:
-            return MinhaEscalaPage(
+            return CasaPage(
               repositorio: widget.repositorio,
               administrador: true,
             );

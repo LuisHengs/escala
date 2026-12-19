@@ -48,9 +48,11 @@ void main() {
     await montar(t);
 
     expect(find.text('Missas abertas'), findsOneWidget); // título
-    expect(find.text('dom 22/11 às 18:00'), findsOneWidget);
+    expect(find.text('DOM'), findsOneWidget);
+    expect(find.text('18:00'), findsOneWidget);
     expect(find.text('Matriz'), findsOneWidget);
-    expect(find.text('qua 25/11 às 19:30'), findsOneWidget);
+    expect(find.text('QUA'), findsOneWidget);
+    expect(find.text('19:30'), findsOneWidget);
     expect(find.text('Capela'), findsOneWidget);
     expect(find.text('Entrar na escala'), findsNWidgets(2));
   });
@@ -90,7 +92,7 @@ void main() {
     await t.tap(find.text('Tentar de novo'));
     await t.pumpAndSettle();
 
-    expect(find.text('dom 22/11 às 18:00'), findsOneWidget);
+    expect(find.text('18:00'), findsOneWidget);
   });
 
   // ---------- entrar na escala ----------
@@ -110,8 +112,8 @@ void main() {
     expect(repo.entradasNaEscala, ['m1']);
     expect(find.text('Você entrou na escala.'), findsOneWidget);
     expect(repo.cargasMissasAbertas, 2);
-    expect(find.text('dom 22/11 às 18:00'), findsNothing);
-    expect(find.text('qua 25/11 às 19:30'), findsOneWidget);
+    expect(find.text('18:00'), findsNothing);
+    expect(find.text('19:30'), findsOneWidget);
   });
 
   testWidgets('AB6: conflito de horário mostra a mensagem e não recarrega', (

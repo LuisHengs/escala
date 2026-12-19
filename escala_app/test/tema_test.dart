@@ -7,24 +7,30 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   final tema = temaDoApp();
 
-  test('TE1: azul-noite como cor principal e amarelo do logo como destaque', () {
-    expect(tema.colorScheme.primary, Cores.tinta);
-    expect(tema.colorScheme.onPrimary, Colors.white);
-    expect(tema.colorScheme.secondary, Cores.ouro);
-    expect(tema.colorScheme.onSecondary, Cores.tinta);
-  });
+  test(
+    'TE1: azul-noite como cor principal e amarelo do logo como destaque',
+    () {
+      expect(tema.colorScheme.primary, Cores.tinta);
+      expect(tema.colorScheme.onPrimary, Colors.white);
+      expect(tema.colorScheme.secondary, Cores.ouro);
+      expect(tema.colorScheme.onSecondary, Cores.tinta);
+    },
+  );
 
   test('TE2: fundo creme e Material 3', () {
     expect(tema.useMaterial3, isTrue);
     expect(tema.scaffoldBackgroundColor, Cores.creme);
   });
 
-  test('TE3: o botão principal é amarelo com texto azul-noite, 48 de altura', () {
-    final estilo = tema.filledButtonTheme.style!;
-    expect(estilo.backgroundColor!.resolve({}), Cores.ouro);
-    expect(estilo.foregroundColor!.resolve({}), Cores.tinta);
-    expect(estilo.minimumSize!.resolve({})!.height, 48);
-  });
+  test(
+    'TE3: o botão principal é amarelo com texto azul-noite, 48 de altura',
+    () {
+      final estilo = tema.filledButtonTheme.style!;
+      expect(estilo.backgroundColor!.resolve({}), Cores.ouro);
+      expect(estilo.foregroundColor!.resolve({}), Cores.tinta);
+      expect(estilo.minimumSize!.resolve({})!.height, 48);
+    },
+  );
 
   test('TE4: o botão secundário tem contorno azul-noite, 48 de altura', () {
     final estilo = tema.outlinedButtonTheme.style!;
@@ -54,9 +60,12 @@ void main() {
     expect(nav.indicatorColor, Cores.ouro);
   });
 
-  test('TE8: cores de estado: verde, azul e âmbar, cada uma com fundo suave', () {
-    expect(Cores.verde, isNot(Cores.verdeSuave));
-    expect(Cores.azul, isNot(Cores.azulSuave));
-    expect(Cores.ouroTexto, isNot(Cores.ouroSuave));
-  });
+  test(
+    'TE8: cores de estado: verde, azul e âmbar, cada uma com fundo suave',
+    () {
+      expect(Cores.verde, isNot(Cores.verdeSuave));
+      expect(Cores.azul, isNot(Cores.azulSuave));
+      expect(Cores.ouroTexto, isNot(Cores.ouroSuave));
+    },
+  );
 }

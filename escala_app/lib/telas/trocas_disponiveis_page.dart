@@ -5,6 +5,8 @@ import '../data/escala_repository.dart';
 import '../data/troca_disponivel.dart';
 import '../formatacao.dart';
 import '../mensagem_de_erro.dart';
+import '../tema.dart';
+import 'cartao_de_missa.dart';
 
 /// Os pedidos de troca de outras pessoas, com o botão de aceitar.
 class TrocasDisponiveisPage extends StatefulWidget {
@@ -157,25 +159,29 @@ class _TrocasDisponiveisPageState extends State<TrocasDisponiveisPage> {
     final estilos = Theme.of(context).textTheme;
     final ocupada = _ocupadas.contains(troca.trocaId);
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(formatarDataMissa(troca.inicio), style: estilos.titleMedium),
-            const SizedBox(height: 4),
-            Text('${troca.local} · ${troca.funcao}'),
-            const SizedBox(height: 4),
-            Text('Pedido de ${troca.titularNome}', style: estilos.bodySmall),
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: ocupada ? null : () => _aceitar(troca),
-              child: const Text('Aceitar'),
-            ),
-          ],
-        ),
+    return CartaoDeMissa(
+      inicio: troca.inicio,
+      local: troca.local,
+      etiquetas: [EtiquetaDeMissa(troca.funcao)],
+      rodape: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.person_outline, size: 18, color: Cores.tinta2),
+              const SizedBox(width: 6),
+              Text(
+                'Pedido de ${troca.titularNome}',
+                style: estilos.bodySmall?.copyWith(color: Cores.tinta2),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: ocupada ? null : () => _aceitar(troca),
+            child: const Text('Aceitar'),
+          ),
+        ],
       ),
     );
   }

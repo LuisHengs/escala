@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/escala_repository.dart';
 import '../data/missa_cadastrada.dart';
-import '../formatacao.dart';
 import '../mensagem_de_erro.dart';
+import 'cartao_de_missa.dart';
 
 /// (Coroinha) As missas futuras com escala livre em que a pessoa ainda não
 /// está escalada. Cada uma tem o botão para entrar na escala.
@@ -101,13 +101,13 @@ class _MissasAbertasPageState extends State<MissasAbertasPage> {
             );
           }
           return ListView(
+            padding: const EdgeInsets.all(16),
             children: [
               for (final missa in missas)
-                ListTile(
-                  leading: const Icon(Icons.event_available_outlined),
-                  title: Text(formatarDataMissa(missa.inicio)),
-                  subtitle: Text(missa.localNome),
-                  trailing: FilledButton(
+                CartaoDeMissa(
+                  inicio: missa.inicio,
+                  local: missa.localNome,
+                  rodape: FilledButton(
                     onPressed: _ocupado ? null : () => _entrar(missa),
                     child: const Text('Entrar na escala'),
                   ),

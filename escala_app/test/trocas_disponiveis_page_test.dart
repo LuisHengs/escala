@@ -53,14 +53,18 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsNothing);
   });
 
-  testWidgets('TP2: mostra o horário, o local, a função e quem pediu a troca', (
+  testWidgets('TP2: mostra a data, a hora, o local, a função e quem pediu', (
     t,
   ) async {
     repo.disponiveis = [troca()];
     await montar(t);
 
-    expect(find.text('dom 22/11 às 18:00'), findsOneWidget);
-    expect(find.text('Matriz · turiferário'), findsOneWidget);
+    expect(find.text('DOM'), findsOneWidget);
+    expect(find.text('22'), findsOneWidget);
+    expect(find.text('NOV'), findsOneWidget);
+    expect(find.text('18:00'), findsOneWidget);
+    expect(find.text('Matriz'), findsOneWidget);
+    expect(find.text('turiferário'), findsOneWidget);
     expect(find.text('Pedido de Ana'), findsOneWidget);
     expect(find.text('Aceitar'), findsOneWidget);
   });

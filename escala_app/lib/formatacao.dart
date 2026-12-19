@@ -10,3 +10,7 @@ String formatarDataMissa(DateTime data) {
   return '$dia ${_dois(data.day)}/${_dois(data.month)} '
       'às ${_dois(data.hour)}:${_dois(data.minute)}';
 }
+
+/// Ex.: "19:00". Usa o horário do próprio [DateTime] recebido.
+String formatarHora(DateTime data) =>
+    '${_dois(data.hour)}:${_dois(data.minute)}';

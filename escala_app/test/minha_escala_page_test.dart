@@ -34,17 +34,12 @@ void main() {
     autoEscalada: auto,
   );
 
-  Future<void> montar(
-    WidgetTester t, {
-    DateTime? agora,
-    bool administrador = false,
-  }) async {
+  Future<void> montar(WidgetTester t, {DateTime? agora}) async {
     await t.pumpWidget(
       MaterialApp(
         home: MinhaEscalaPage(
           repositorio: repo,
           agora: () => agora ?? DateTime(2026, 11, 22, 10, 0),
-          administrador: administrador,
         ),
       ),
     );
@@ -66,14 +61,18 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsNothing);
   });
 
-  testWidgets('P2: mostra o horário, o local e a função de cada missa', (
+  testWidgets('P2: mostra a data, a hora, o local e a função de cada missa', (
     t,
   ) async {
     repo.escala = [item()];
     await montar(t);
 
-    expect(find.text('dom 22/11 às 18:00'), findsOneWidget);
-    expect(find.text('Matriz · turiferário'), findsOneWidget);
+    expect(find.text('DOM'), findsOneWidget);
+    expect(find.text('22'), findsOneWidget);
+    expect(find.text('NOV'), findsOneWidget);
+    expect(find.text('18:00'), findsOneWidget);
+    expect(find.text('Matriz'), findsOneWidget);
+    expect(find.text('turiferário'), findsOneWidget);
   });
 
   testWidgets('P3: pendente tem o botão Confirmar; confirmado não tem', (
@@ -156,7 +155,7 @@ void main() {
     await t.tap(find.text('Tentar de novo'));
     await t.pumpAndSettle();
 
-    expect(find.text('dom 22/11 às 18:00'), findsOneWidget);
+    expect(find.text('18:00'), findsOneWidget);
   });
 
   testWidgets('P9: troca aberta aparece como etiqueta', (t) async {
@@ -202,12 +201,30 @@ void main() {
     );
   });
 
-  testWidgets('P13: Sair chama o repositório', (t) async {
+  testWidgets('P13: Sair (no menu da conta) chama o repositório', (t) async {
     await montar(t);
+    await t.tap(find.byTooltip('Conta'));
+    await t.pumpAndSettle();
     await t.tap(find.text('Sair'));
-    await t.pump();
+    await t.pumpAndSettle();
 
     expect(repo.chamadasSair, 1);
+  });
+
+  testWidgets('P40: o menu da conta começa fechado', (t) async {
+    await montar(t);
+
+    expect(find.text('Sair'), findsNothing);
+  });
+
+  testWidgets('P41: a Minha escala não tem mais os botões de navegação', (
+    t,
+  ) async {
+    await montar(t);
+
+    expect(find.byType(FloatingActionButton), findsNothing);
+    expect(find.text('Trocas abertas'), findsNothing);
+    expect(find.text('Missas abertas'), findsNothing);
   });
 
   // ---------- pedir e cancelar troca ----------
@@ -310,33 +327,6 @@ void main() {
     expect(find.text('Pedir troca'), findsOneWidget);
   });
 
-  // ---------- ir para as trocas dos outros ----------
-
-  testWidgets('P22: o botão Trocas abertas leva à lista de trocas dos outros', (
-    t,
-  ) async {
-    await montar(t);
-
-    await t.tap(find.text('Trocas abertas'));
-    await t.pumpAndSettle();
-
-    expect(find.text('Nenhuma troca aberta no momento.'), findsOneWidget);
-  });
-
-  testWidgets('P23: ao voltar da lista de trocas, a escala é recarregada', (
-    t,
-  ) async {
-    await montar(t);
-    expect(repo.cargas, 1);
-
-    await t.tap(find.text('Trocas abertas'));
-    await t.pumpAndSettle();
-    await t.pageBack();
-    await t.pumpAndSettle();
-
-    expect(repo.cargas, 2);
-  });
-
   // ---------- missas abertas (escala livre) ----------
 
   testWidgets('P27: o botão Missas abertas leva à lista de missas abertas', (
@@ -344,7 +334,7 @@ void main() {
   ) async {
     await montar(t);
 
-    await t.tap(find.text('Missas abertas'));
+    await t.tap(find.text('Ver missas abertas'));
     await t.pumpAndSettle();
 
     expect(find.text('Nenhuma missa aberta no momento.'), findsOneWidget);
@@ -356,7 +346,7 @@ void main() {
     await montar(t);
     expect(repo.cargas, 1);
 
-    await t.tap(find.text('Missas abertas'));
+    await t.tap(find.text('Ver missas abertas'));
     await t.pumpAndSettle();
     await t.pageBack();
     await t.pumpAndSettle();
@@ -448,7 +438,7 @@ void main() {
     await t.pumpAndSettle();
 
     expect(find.text('Esta missa já começou.'), findsOneWidget);
-    expect(find.text('dom 22/11 às 18:00'), findsOneWidget);
+    expect(find.text('18:00'), findsOneWidget);
     expect(repo.cargas, 1);
   });
 
@@ -507,31 +497,6 @@ void main() {
 
     expect(find.text('Em andamento'), findsNothing);
     expect(find.text('Pedir troca'), findsOneWidget);
-  });
-
-  // ---------- área do administrador ----------
-
-  testWidgets('P24: o administrador vê o botão Administração', (t) async {
-    await montar(t, administrador: true);
-
-    expect(find.text('Administração'), findsOneWidget);
-  });
-
-  testWidgets('P25: quem não é administrador não vê o botão', (t) async {
-    await montar(t);
-
-    expect(find.text('Administração'), findsNothing);
-  });
-
-  testWidgets('P26: o botão Administração abre a área de administração', (
-    t,
-  ) async {
-    await montar(t, administrador: true);
-
-    await t.tap(find.text('Administração'));
-    await t.pumpAndSettle();
-
-    expect(find.text('Convites'), findsOneWidget);
   });
 
   testWidgets(
