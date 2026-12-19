@@ -22,7 +22,11 @@ ThemeData temaDoApp() {
   const cantos14 = RoundedRectangleBorder(
     borderRadius: BorderRadius.all(Radius.circular(14)),
   );
-  const textoBotao = TextStyle(fontSize: 16, fontWeight: FontWeight.w800);
+  const textoBotao = TextStyle(
+    fontFamily: 'Nunito',
+    fontSize: 16,
+    fontWeight: FontWeight.w800,
+  );
 
   final esquema = ColorScheme.fromSeed(seedColor: Cores.tinta).copyWith(
     primary: Cores.tinta,
@@ -45,7 +49,7 @@ ThemeData temaDoApp() {
     borderSide: const BorderSide(color: Cores.linha),
   );
 
-  return ThemeData(
+  final base = ThemeData(
     useMaterial3: true,
     colorScheme: esquema,
     scaffoldBackgroundColor: Cores.creme,
@@ -56,6 +60,12 @@ ThemeData temaDoApp() {
       scrolledUnderElevation: 0,
       surfaceTintColor: Colors.transparent,
       centerTitle: false,
+      titleTextStyle: TextStyle(
+        fontFamily: 'Fraunces',
+        fontSize: 24,
+        fontWeight: FontWeight.w700,
+        color: Cores.tinta,
+      ),
     ),
     cardTheme: CardThemeData(
       color: Colors.white,
@@ -99,7 +109,11 @@ ThemeData temaDoApp() {
       style: ButtonStyle(
         foregroundColor: const WidgetStatePropertyAll(Cores.tinta),
         textStyle: const WidgetStatePropertyAll(
-          TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          TextStyle(
+            fontFamily: 'Nunito',
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
     ),
@@ -156,6 +170,28 @@ ThemeData temaDoApp() {
     listTileTheme: const ListTileThemeData(
       iconColor: Cores.tinta,
       textColor: Cores.tinta,
+    ),
+  );
+
+  // Letras: Nunito em tudo; Fraunces (negrito) nos títulos grandes. Os títulos
+  // de lista e de cartão (titleMedium e titleSmall) ficam em Nunito.
+  final corpo = base.textTheme.apply(
+    fontFamily: 'Nunito',
+    bodyColor: Cores.tinta,
+    displayColor: Cores.tinta,
+  );
+  TextStyle? titulo(TextStyle? estilo) =>
+      estilo?.copyWith(fontFamily: 'Fraunces', fontWeight: FontWeight.w700);
+
+  return base.copyWith(
+    textTheme: corpo.copyWith(
+      displayLarge: titulo(corpo.displayLarge),
+      displayMedium: titulo(corpo.displayMedium),
+      displaySmall: titulo(corpo.displaySmall),
+      headlineLarge: titulo(corpo.headlineLarge),
+      headlineMedium: titulo(corpo.headlineMedium),
+      headlineSmall: titulo(corpo.headlineSmall),
+      titleLarge: titulo(corpo.titleLarge),
     ),
   );
 }
