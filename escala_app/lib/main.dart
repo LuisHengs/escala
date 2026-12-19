@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config.dart';
+import 'tema.dart';
 import 'data/supabase_escala_repository.dart';
 import 'telas/raiz.dart';
 
@@ -38,7 +39,7 @@ Future<void> main() async {
     MaterialApp(
       title: 'Servir ao Altar',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+      theme: temaDoApp(),
       home: Raiz(
         repositorio: SupabaseEscalaRepository(Supabase.instance.client),
       ),
