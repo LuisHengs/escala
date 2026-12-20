@@ -18,6 +18,22 @@ class FakeEscalaRepository implements EscalaRepository {
   int chamadasEntrar = 0;
   int chamadasSair = 0;
 
+  // ---------- conta ----------
+
+  /// O nome que meuNome() devolve.
+  String nomeDoUsuario = 'Maria da Silva';
+  int cargasNome = 0;
+
+  /// Se preenchido, meuNome() lança este erro.
+  Object? erroAoCarregarNome;
+
+  @override
+  Future<String> meuNome() async {
+    cargasNome++;
+    if (erroAoCarregarNome != null) throw erroAoCarregarNome!;
+    return nomeDoUsuario;
+  }
+
   // ---------- convite ----------
 
   /// Cada chamada de resgatarConvite fica registrada aqui.

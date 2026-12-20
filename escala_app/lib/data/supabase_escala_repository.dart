@@ -96,6 +96,21 @@ class SupabaseEscalaRepository implements EscalaRepository {
   }
 
   @override
+  Future<String> meuNome() async {
+    final usuario = _client.auth.currentUser;
+    if (usuario == null) throw StateError('Ninguém logado.');
+
+    // Todo membro lê a tabela perfis (política perfis_leitura), então não
+    // precisa de função nova no banco.
+    final linha = await _client
+        .from('perfis')
+        .select('nome')
+        .eq('id', usuario.id)
+        .single();
+    return linha['nome'] as String;
+  }
+
+  @override
   Future<List<ItemEscala>> minhaEscala() async {
     final usuario = _client.auth.currentUser;
     if (usuario == null) throw StateError('Ninguém logado.');

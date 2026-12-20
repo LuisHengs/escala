@@ -43,6 +43,9 @@ abstract class EscalaRepository {
     String? responsavel,
   });
 
+  /// O nome de quem está logado (para a saudação e a inicial da conta).
+  Future<String> meuNome();
+
   /// As próximas missas em que a pessoa logada está escalada, em ordem.
   Future<List<ItemEscala>> minhaEscala();
 

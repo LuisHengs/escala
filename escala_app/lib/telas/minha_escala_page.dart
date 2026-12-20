@@ -30,6 +30,46 @@ class MinhaEscalaPage extends StatefulWidget {
 }
 
 class _MinhaEscalaPageState extends State<MinhaEscalaPage> {
+  /// O nome de quem está logado. Só enfeita (saudação e inicial): se não
+  /// vier, a tela segue sem ele.
+  String? _nome;
+
+  @override
+  void initState() {
+    super.initState();
+    _carregarNome().ignore();
+  }
+
+  Future<void> _carregarNome() async {
+    try {
+      final nome = await widget.repositorio.meuNome();
+      if (!mounted) return;
+      setState(() => _nome = nome);
+    } catch (_) {
+      // Sem nome, sem saudação: não há nada a avisar.
+    }
+  }
+
+  Widget _avatar() {
+    final inicial = inicialDoNome(_nome ?? '');
+    if (inicial.isEmpty) {
+      return const Icon(Icons.account_circle_outlined);
+    }
+    return CircleAvatar(
+      radius: 18,
+      backgroundColor: Cores.ouro,
+      child: Text(
+        inicial,
+        style: const TextStyle(
+          fontFamily: 'Nunito',
+          fontSize: 16,
+          fontWeight: FontWeight.w800,
+          color: Cores.tinta,
+        ),
+      ),
+    );
+  }
+
   late Future<List<ItemEscala>> _escala = widget.repositorio.minhaEscala();
 
   // Escalações com uma ação em andamento (os botões ficam bloqueados).
@@ -165,11 +205,31 @@ class _MinhaEscalaPageState extends State<MinhaEscalaPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Minha escala'),
+        toolbarHeight: 72,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (primeiroNome(_nome ?? '').isNotEmpty)
+              Text(
+                'Paz e bem, ${primeiroNome(_nome!)}',
+                style: const TextStyle(
+                  fontFamily: 'Nunito',
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: Cores.tinta2,
+                ),
+              ),
+            const Text('Minha escala'),
+          ],
+        ),
         actions: [
           PopupMenuButton<String>(
             tooltip: 'Conta',
-            icon: const Icon(Icons.account_circle_outlined),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: _avatar(),
+            ),
             onSelected: (_) {
               widget.repositorio.sair();
             },

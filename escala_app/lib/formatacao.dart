@@ -14,3 +14,13 @@ String formatarDataMissa(DateTime data) {
 /// Ex.: "19:00". Usa o horário do próprio [DateTime] recebido.
 String formatarHora(DateTime data) =>
     '${_dois(data.hour)}:${_dois(data.minute)}';
+
+/// A primeira palavra do nome ("Henrique Silva" vira "Henrique").
+String primeiroNome(String nome) => nome.trim().split(RegExp(r'\s+')).first;
+
+/// A primeira letra do nome, em maiúscula (vazio se não houver nome).
+String inicialDoNome(String nome) {
+  final primeiro = primeiroNome(nome);
+  if (primeiro.isEmpty) return '';
+  return String.fromCharCode(primeiro.runes.first).toUpperCase();
+}

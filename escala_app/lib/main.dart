@@ -5,6 +5,7 @@ import 'config.dart';
 import 'tema.dart';
 import 'data/supabase_escala_repository.dart';
 import 'telas/raiz.dart';
+import 'telas/largura_maxima.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,6 +41,7 @@ Future<void> main() async {
       title: 'Servir ao Altar',
       debugShowCheckedModeBanner: false,
       theme: temaDoApp(),
+      builder: (context, child) => LarguraMaxima(child: child!),
       home: Raiz(
         repositorio: SupabaseEscalaRepository(Supabase.instance.client),
       ),
