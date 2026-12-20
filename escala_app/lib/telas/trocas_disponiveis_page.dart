@@ -7,6 +7,7 @@ import '../formatacao.dart';
 import '../mensagem_de_erro.dart';
 import '../tema.dart';
 import 'cartao_de_missa.dart';
+import 'estado_vazio.dart';
 
 /// Os pedidos de troca de outras pessoas, com o botão de aceitar.
 class TrocasDisponiveisPage extends StatefulWidget {
@@ -138,8 +139,9 @@ class _TrocasDisponiveisPageState extends State<TrocasDisponiveisPage> {
 
           final trocas = snapshot.requireData;
           if (trocas.isEmpty) {
-            return const Center(
-              child: Text('Nenhuma troca aberta no momento.'),
+            return const EstadoVazio(
+              icone: Icons.swap_horiz,
+              titulo: 'Nenhuma troca aberta no momento.',
             );
           }
           return RefreshIndicator(

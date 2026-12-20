@@ -9,6 +9,7 @@ import '../mensagem_de_erro.dart';
 import '../data/mensagens.dart';
 import '../tema.dart';
 import 'cartao_de_missa.dart';
+import 'estado_vazio.dart';
 
 /// As próximas missas de quem está logado, com a situação da presença, o
 /// botão de confirmar e o pedido de troca.
@@ -230,7 +231,12 @@ class _MinhaEscalaPageState extends State<MinhaEscalaPage> {
       children: [
         Text(
           '“${mensagem.texto}”',
-          style: estilos.bodyLarge?.copyWith(fontStyle: FontStyle.italic),
+          style: estilos.bodyLarge?.copyWith(
+            fontFamily: 'Fraunces',
+            fontSize: 18,
+            height: 1.45,
+            fontStyle: FontStyle.italic,
+          ),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
@@ -246,30 +252,12 @@ class _MinhaEscalaPageState extends State<MinhaEscalaPage> {
   /// Sem missas: a frase de sempre, a mensagem do dia e um caminho para as
   /// missas abertas (em vez de uma tela em branco).
   Widget _vazio(BuildContext context) {
-    final estilos = Theme.of(context).textTheme;
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.church_outlined, size: 48),
-            const SizedBox(height: 16),
-            Text(
-              'Você não tem missas escaladas.',
-              style: estilos.titleMedium,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 24),
-            _mensagem(context),
-            const SizedBox(height: 24),
-            const SizedBox(height: 24),
-            OutlinedButton(
-              onPressed: _abrirMissasAbertas,
-              child: const Text('Ver missas abertas'),
-            ),
-          ],
-        ),
+    return EstadoVazio(
+      titulo: 'Você não tem missas escaladas.',
+      filho: _mensagem(context),
+      acao: FilledButton(
+        onPressed: _abrirMissasAbertas,
+        child: const Text('Ver missas abertas'),
       ),
     );
   }

@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/escala_repository.dart';
-import 'convite_page.dart';
 import 'casa_page.dart';
+import 'convite_page.dart';
+import 'login_page.dart';
 
 /// A tela que decide o que mostrar: login, convite ou a escala, conforme o
 /// estado de acesso da pessoa. Ela só conversa com o [EscalaRepository].
@@ -39,7 +40,7 @@ class _RaizState extends State<Raiz> {
         }
         switch (snapshot.requireData) {
           case EstadoAcesso.semLogin:
-            return _TelaLogin(onEntrar: widget.repositorio.entrarComGoogle);
+            return LoginPage(onEntrar: widget.repositorio.entrarComGoogle);
           case EstadoAcesso.semPerfil:
             return ConvitePage(repositorio: widget.repositorio);
           case EstadoAcesso.membro:
@@ -80,32 +81,4 @@ class _Mensagem extends StatelessWidget {
       ),
     ),
   );
-}
-
-class _TelaLogin extends StatelessWidget {
-  final Future<void> Function() onEntrar;
-
-  const _TelaLogin({required this.onEntrar});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'Servir ao Altar',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: onEntrar,
-              child: const Text('Entrar com Google'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }

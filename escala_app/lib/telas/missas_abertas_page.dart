@@ -5,6 +5,7 @@ import '../data/escala_repository.dart';
 import '../data/missa_cadastrada.dart';
 import '../mensagem_de_erro.dart';
 import 'cartao_de_missa.dart';
+import 'estado_vazio.dart';
 
 /// (Coroinha) As missas futuras com escala livre em que a pessoa ainda não
 /// está escalada. Cada uma tem o botão para entrar na escala.
@@ -90,14 +91,9 @@ class _MissasAbertasPageState extends State<MissasAbertasPage> {
           }
           final missas = snapshot.requireData;
           if (missas.isEmpty) {
-            return const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text(
-                  'Nenhuma missa aberta no momento.',
-                  textAlign: TextAlign.center,
-                ),
-              ),
+            return const EstadoVazio(
+              icone: Icons.event_available_outlined,
+              titulo: 'Nenhuma missa aberta no momento.',
             );
           }
           return ListView(
