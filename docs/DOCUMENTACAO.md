@@ -1,6 +1,6 @@
 # Escala Coroinhas — Documentação do projeto
 
-> **Documento vivo.** Atualize-o ao fim de cada etapa. Estado: 28 de novembro de 2026.
+> **Documento vivo.** Atualize-o ao fim de cada etapa. Estado: 20 de dezembro de 2026.
 >
 > **Nota de honestidade:** todo o código deste projeto foi escrito em conversa com o Claude. Tudo o que está marcado como "funcionando" foi **rodado e confirmado por você** (testes verdes, telas vistas no navegador). Em algumas conversas o Claude também validou o SQL num Postgres local simulado (com um `auth` de mentira), o que reduz erros mas **não substitui** a sua confirmação no Supabase. Dart e Flutter o Claude nunca roda: o resultado de `dart test` e `flutter test` é sempre o que você cola na conversa. O que não foi conferido está listado na seção 11.
 
@@ -47,12 +47,12 @@
 
 | Pronto e validado por você | Falta |
 |---|---|
-| Banco completo: escalar, presença, trocas, convites, cadastro e gestão, permissões e leitura (RLS), **escala livre** (a própria pessoa se escala e sai), **passado protegido** (não se cria, edita nem escala missa que já começou), **apagar pessoa** (LGPD); área do administrador no app com escala por missa, pendências em atraso e **gestão de pessoas** | Publicar e piloto (seção 12) |
+| Banco completo: escalar, presença, trocas, convites, cadastro e gestão, permissões e leitura (RLS), **escala livre** (a própria pessoa se escala e sai), **passado protegido** (não se cria, edita nem escala missa que já começou), **apagar pessoa** (LGPD); área do administrador no app com escala por missa, pendências em atraso e **gestão de pessoas**; **visual novo** em todas as telas (azul-marinho e amarelo, barra de navegação de baixo, login com a logo, telas vazias e cartões) | Publicar e piloto (seção 12) |
 | Núcleo Dart com as regras e o tradutor de erros do banco | Piloto com a turma (o app já está publicado e o `escala-prod` no ar) |
 | Login Google funcionando (testado em navegador e no Flutter) | Teste do Family Link com um menor de verdade |
-| App: login, convite, **Minha escala**, **confirmar presença**, **pedir e cancelar troca**, **trocas abertas e aceitar**, **área do administrador (entrada, convites, locais com renomear e remover, pessoas com apagar, missas com escala livre, escala por missa, pendências em atraso e pessoas)**, **Missas abertas** (entrar na escala) e **Sair da escala** | Notificações, iPhone e lojas (adiados) |
+| App: login, convite, **Minha escala**, **confirmar presença**, **pedir e cancelar troca**, **trocas abertas e aceitar**, **área do administrador (entrada, convites, locais com renomear e remover, pessoas com apagar, missas com escala livre, escala por missa, pendências em atraso e pessoas)**, **Missas abertas** (entrar na escala) e **Sair da escala** | Notificações e lojas (adiados) |
 
-**Números.** 25 arquivos de migração SQL (24 numerados mais o 1b), 23 arquivos de teste SQL, **264 testes de Flutter** e 74 testes do núcleo Dart (confirmados por você em 28/11/2026).
+**Números.** 25 arquivos de migração SQL (24 numerados mais o 1b), 23 arquivos de teste SQL, **332 testes de Flutter** (confirmados por você em 20/12/2026) e 74 testes do núcleo Dart (confirmados em 28/11/2026).
 
 **Se você só tem 5 minutos:** leia esta seção e as seções 11 e 12.
 
@@ -137,7 +137,8 @@ O `escala_core` (Dart puro) guarda as **regras testáveis** e o **tradutor de er
 | **5. Distribuição** | Decisão: **app web instalável (PWA)**. Android instala pelo Chrome. iPhone e lojas ficam para depois. Em 28/11/2026 ficou pronta a **identidade do PWA** (nome "Servir ao Altar", logo da paróquia, cores). Em 28/11/2026 o app foi **publicado** em `https://servir-ao-altar.pages.dev` (Cloudflare Pages), ligado ao `escala-prod`, e instalado e testado num Android. |
 | **6. Tradutor de erros** | `traduzirErroDoBanco` no Dart, com teste de contrato que lê as migrações. |
 | **7. App Flutter** | Fatia 1: esqueleto com login. Fatia 2: formulário de convite. Fatia 3: Minha escala e confirmar presença. Fatia 4a: pedir e cancelar troca. Fatia 4b: trocas abertas dos outros e aceitar. Fatia 5a: entrada da **Administração** e **gerar convite**. Fatia 5b: **locais** (listar e cadastrar). Fatia 5c: **missas** (listar). Fatia 5d: **criar missa** (local, data e hora). Fatia 5e: **editar e remover missa**. Fatia 5f: **administrar a escala por missa** (listar coroinhas disponíveis e escalados, adicionar com função livre e remover com confirmação). Fatia 5g: **refinar a escala da missa** (contador de participantes, cabeçalho com data/local em blocos e estado vazio informativo). Fatia 5h: **pendências em atraso** (modelo, repositório, fake, tela, menu administrativo e testes). Fatia 5i: **pessoas** (listar, ativar/desativar, tornar administrador ou coroinha); administradores também podem ser escalados. Fatia 5j: **escala livre** no banco (migration 18), no núcleo (códigos novos) e no app (chave "Escala livre" ao criar/editar a missa). Fatia 6a: **Missas abertas** e **Entrar na escala** (coroinha). Fatia 6b: **Sair da escala** (só para quem se escalou sozinho). Fatia 7a: **passado não se mexe** (migration 20; calendário a partir de hoje; a missa em andamento fica 1h30 na lista com a etiqueta **Em andamento**). Fatia 7b: **locais** sem duplicata por maiúsculas (migration 21) e **renomear e remover** (migration 22). Fatia 7c: **apagar pessoa inativa** (migration 23, LGPD). Fatia 7d: **mensagem do dia** na Minha escala (vazia e no fim da lista). |
-| **8. Documentação** | Este documento (PDF e Markdown), atualizado ao fim de cada bloco de telas. |
+| **8. Visual novo (20/12/2026)** | Direção aprovada por você num mockup (azul-marinho, amarelo, títulos serifados, cartões brancos, barra de baixo) e feita em passos com TDD: **tema** (`tema.dart`), **fontes** Nunito e Fraunces empacotadas, **cartão de missa** com bloco da data (Minha escala, Trocas e Missas abertas), **barra de navegação** (`CasaPage`), **login** com a logo, **telas vazias** (`EstadoVazio`), **largura máxima** de 600 px no computador, **saudação com o nome** e a inicial da conta (`meuNome()`), e **cartões** na Administração e nas listas de Locais, Pessoas e Missas. 332 testes. |
+| **9. Documentação** | Este documento (PDF e Markdown), atualizado ao fim de cada bloco de telas. |
 
 ---
 
@@ -213,6 +214,10 @@ O `escala_core` (Dart puro) guarda as **regras testáveis** e o **tradutor de er
 41. **Hospedagem: Cloudflare Pages** (`https://servir-ao-altar.pages.dev`), grátis, sem selo. Começamos pelo Netlify (arrastando `build/web`), mas o plano grátis novo põe um selo **"Powered by Netlify"** que cobria o botão **Missas abertas**; desligar o selo pede plano pago. Alternativas sem selo: Firebase Hosting (exige linha de comando), GitHub Pages (repositório público), Vercel (plano grátis só para uso não comercial). Na Cloudflare o `_redirects` não é necessário (rota inexistente já abre o `index.html`) e costuma dar aviso de laço.
 42. **Permissões de tabela são explícitas** (migration 24). Projetos novos do Supabase **não** dão `grant` nas tabelas; o `escala-dev` antigo dava, e escondeu a falta. Regra: quem está logado só **lê** (a RLS decide as linhas), toda escrita passa pelas funções, e `anon` não tem nada. O teste 023 vigia isso para qualquer tabela futura.
 43. **Dois projetos, dois bancos.** `escala-dev` (testes) e `escala-prod` (dados reais), com o mesmo conjunto de migrations 1 a 24. O app publicado usa o `env.prod.json` (fora do Git); o desenvolvimento usa o `env.json`.
+44. **Direção visual.** Azul-marinho (`#1F2A44`) e amarelo da logo (`#FFD213`) sobre fundo creme, cartões brancos de cantos arredondados, títulos em **Fraunces** (serifada) e texto em **Nunito**. As fontes ficam **empacotadas** no app (`assets/fonts/`), não baixadas, para o app funcionar offline e abrir sem piscar. Tudo sai de um lugar só: `Cores` e `temaDoApp()` em `tema.dart`. O Fraunces **itálico** não está empacotado: a mensagem do dia usa a inclinação sintética do Flutter (aceito).
+45. **Navegação por barra de baixo.** A `CasaPage` é a moldura: **Minha escala**, **Missas**, **Trocas** e, só para administradores, **Admin**. Saem os botões do topo e o botão flutuante da Minha escala; o **Sair** fica no menu **Conta** (bolinha com a inicial). Cada aba é reconstruída ao trocar e não recarrega ao tocar de novo na mesma aba. O app só esconde a aba Admin; quem protege é o banco.
+46. **Componentes únicos, em vez de repetir.** `CartaoDeMissa` (data, hora, local, etiquetas e rodapé), `EstadoVazio` (ícone num círculo, título e ação), `CartaoDeLinha` (listas e menu da administração; por dentro continua sendo um `ListTile`, para os testes antigos valerem) e `LarguraMaxima` (600 px centralizado no computador, aplicado no `builder` do `MaterialApp`, para valer também para diálogos e telas abertas por cima).
+47. **A saudação nunca quebra a tela.** O nome vem de `meuNome()` (lê `perfis`, que todo membro já pode ler: sem migration nova). Se falhar, a Minha escala aparece sem a saudação e com o ícone genérico da conta (teste SD3). A saudação usa só o primeiro nome.
 
 ---
 
@@ -396,7 +401,14 @@ Os testes 013, 015, 016, 020, 021 e 022 usam um ajudante temporário, `pg_temp.t
 |---|---|
 | `lib/main.dart` | Inicializa o Supabase e abre a `Raiz`; mostra aviso se faltar a configuração |
 | `lib/config.dart` | Lê `SUPABASE_URL` e `SUPABASE_KEY` |
-| `lib/formatacao.dart` | `formatarDataMissa`: "dom 22/11 às 18:00" |
+| `lib/tema.dart` | `Cores` (tinta, creme, ouro, verde, azul e suas versões suaves) e `temaDoApp()`: esquema de cores, fontes, barra do topo, cartões, botões (amarelo cheio, contorno azul-marinho), barra de baixo, diálogos, avisos e campos |
+| `lib/telas/casa_page.dart` | A moldura depois do login: barra de baixo com Minha escala, Missas, Trocas e Admin (só administrador) |
+| `lib/telas/login_page.dart` | Login: faixa amarela com a logo da paróquia num círculo, nome do app, frase, botão azul-marinho **Entrar com Google** e a dica do convite |
+| `lib/telas/cartao_de_missa.dart` | `CartaoDeMissa` (bloco amarelo da data, hora, local, etiquetas e rodapé) e `EtiquetaDeMissa` (tons neutra, ok, troca e aviso) |
+| `lib/telas/estado_vazio.dart` | `EstadoVazio`: ícone num círculo amarelo-claro, título em Fraunces, conteúdo extra e ação opcionais |
+| `lib/telas/cartao_de_linha.dart` | `CartaoDeLinha`: linha de lista em cartão, com quadradinho de ícone, título, descrição, item à direita e toque |
+| `lib/telas/largura_maxima.dart` | `LarguraMaxima`: limita o app a 600 px e centraliza, com fundo creme dos lados |
+| `lib/formatacao.dart` | `formatarDataMissa`: "dom 22/11 às 18:00"; `formatarHora`; `primeiroNome` e `inicialDoNome` (saudação e bolinha da conta) |
 | `lib/ordenacao.dart` | `compararNomes`: ordem alfabética sem diferenciar maiúsculas nem acentos ("Érica" entre "Davi" e "Fábio"); usada por todos os modelos que ordenam por nome |
 | `lib/mensagem_de_erro.dart` | `mensagemDoErro(erro)` e `mensagemGenerica`: a mensagem do erro de regra, ou "Algo deu errado. Tente de novo." para qualquer outro erro; usada por todas as telas |
 | `lib/data/escala_repository.dart` | A interface (acesso, convite, escala pessoal, confirmar, abrir/cancelar/aceitar troca e administração: gerar convite, locais (criar, renomear e remover), missas, escala por missa, pendências em atraso e pessoas (ativar, papel e apagar)) e o `EstadoAcesso` (semLogin, semPerfil, membro, administrador) |
@@ -411,12 +423,12 @@ Os testes 013, 015, 016, 020, 021 e 022 usam um ajudante temporário, `pg_temp.t
 | `lib/data/pessoa.dart` | Uma pessoa na tela de gestão (nome, papel, ativo); lê o JSON; ordena por nome (sem diferenciar maiúsculas nem acentos) |
 | `lib/data/escalado_na_missa.dart` | Modelo de uma escalação da missa: id da escalação, id e nome do coroinha e função; converte JSON e ordena pelo nome |
 | `lib/data/pendencia_em_atraso.dart` | Modelo de uma escalação pendente dentro da janela de atraso; converte JSON, ajusta o horário para o fuso local e ordena por missa e nome |
-| `lib/telas/raiz.dart` | Decide: login, convite ou Minha escala (como membro ou como administrador); se a verificação do acesso falhar, mostra o erro com **Tentar de novo** (`verificarAcessoDeNovo` do repositório) |
+| `lib/telas/raiz.dart` | Decide: login (`LoginPage`), convite ou a `CasaPage` (como membro ou como administrador); se a verificação do acesso falhar, mostra o erro com **Tentar de novo** (`verificarAcessoDeNovo` do repositório) |
 | `lib/telas/convite_page.dart` | Formulário de convite (código, nome, responsável) |
-| `lib/telas/minha_escala_page.dart` | Próximas missas, prazo, confirmar, pedir e cancelar troca, **Sair da escala** (só em missa que a própria pessoa escolheu), etiqueta **Em andamento** (no lugar dos botões de troca e de sair, quando a missa já começou), **mensagem do dia** (tela vazia e no fim da lista), botão **Missas abertas** e os botões **Trocas abertas** e **Administração** (só para administradores) |
+| `lib/telas/minha_escala_page.dart` | Próximas missas, prazo, confirmar, pedir e cancelar troca, **Sair da escala** (só em missa que a própria pessoa escolheu), etiqueta **Em andamento** (no lugar dos botões de troca e de sair, quando a missa já começou), **mensagem do dia** (tela vazia e no fim da lista), saudação "Paz e bem, {nome}" e menu **Conta** (inicial do nome, com **Sair**); as trocas, as missas abertas e a administração ficam nas abas da `CasaPage` |
 | `lib/telas/missas_abertas_page.dart` | (Coroinha) Missas livres futuras em que a pessoa ainda não está, com **Entrar na escala** |
 | `lib/telas/trocas_disponiveis_page.dart` | Pedidos de troca dos outros, com **Aceitar** |
-| `lib/telas/admin_page.dart` | Menu da área de administração (Convites, Locais, Missas, Pendências em atraso e Pessoas) |
+| `lib/telas/admin_page.dart` | Menu da área de administração, em cartões com ícone (Convites, Locais, Missas, Pendências em atraso e Pessoas) |
 | `lib/telas/pessoas_page.dart` | (Admin) Lista as pessoas e permite ativar/desativar, tornar administrador ou coroinha e **Apagar** (só para inativos), com confirmação nas ações que pesam |
 | `lib/telas/convites_page.dart` | (Admin) Gera o convite: "menor de idade" marcado por padrão, código mostrado uma vez, botão de copiar |
 | `lib/telas/locais_page.dart` | (Admin) Lista os locais, cadastra um novo e, em cada linha, um menu **⋮** com **Renomear** (diálogo) e **Remover** (confirmação). Erros do menu aparecem em aviso na parte de baixo; a lista só recarrega se deu certo (recarga fora do `try`, com `ignore()`) |
@@ -427,13 +439,14 @@ Os testes 013, 015, 016, 020, 021 e 022 usam um ajudante temporário, `pg_temp.t
 
 ### 8.3 O que as telas fazem hoje
 
-- **Login:** botão **Entrar com Google**. O método `entrarComGoogle()` envia `queryParams: {'prompt': 'select_account'}` ao fluxo OAuth, solicitando ao Google a tela de escolha de conta.
+- **Visual e navegação (20/12/2026):** faixa amarela e logo no login; depois do login, barra de baixo com **Minha escala**, **Missas**, **Trocas** e (administrador) **Admin**; no computador o app vira uma coluna de 600 px centralizada. Missas aparecem em cartões com o bloco amarelo da data.
+- **Login:** logo da paróquia, "Servir ao Altar" e o botão **Entrar com Google**. O método `entrarComGoogle()` envia `queryParams: {'prompt': 'select_account'}` ao fluxo OAuth, solicitando ao Google a tela de escolha de conta.
 - **Convite:** quem entrou mas não tem perfil digita código, nome e (se menor) o responsável. Erros aparecem em português. Há **Usar outra conta**.
-- **Minha escala:** próximas missas com data, local, função e situação. Pendente tem **Confirmar presença** e o prazo; depois do prazo o texto avisa que ainda dá para confirmar. **Pedir troca** (com aviso de que todos poderão ver) e, com a troca aberta, a etiqueta **Troca aberta** e o botão **Cancelar pedido de troca**. **Tentar de novo** se a carga falhar. Sem missas: ícone, "Você não tem missas escaladas.", a **mensagem do dia** com a fonte e o botão **Ver missas abertas**. Com missas: a mesma mensagem depois do último cartão, sem botão (conferido no navegador em 28/11). Missa que já começou (até 1h30 depois) continua na lista com a etiqueta **Em andamento**, sem botões. Quando foi a própria pessoa que se escalou, o cartão mostra **Você se escalou** e **Sair da escala** (com confirmação), no lugar de **Pedir troca**. Botão flutuante **Missas abertas**. Botões **Trocas abertas**, **Administração** (só aparece para administradores) e **Sair**.
+- **Minha escala:** próximas missas com data, local, função e situação. Pendente tem **Confirmar presença** e o prazo; depois do prazo o texto avisa que ainda dá para confirmar. **Pedir troca** (com aviso de que todos poderão ver) e, com a troca aberta, a etiqueta **Troca aberta** e o botão **Cancelar pedido de troca**. **Tentar de novo** se a carga falhar. Sem missas: ícone, "Você não tem missas escaladas.", a **mensagem do dia** com a fonte e o botão **Ver missas abertas**. Com missas: a mesma mensagem depois do último cartão, sem botão (conferido no navegador em 28/11). Missa que já começou (até 1h30 depois) continua na lista com a etiqueta **Em andamento**, sem botões. Quando foi a própria pessoa que se escalou, o cartão mostra **Você se escalou** e **Sair da escala** (com confirmação), no lugar de **Pedir troca**. No topo, "Paz e bem, {primeiro nome}" e a bolinha com a inicial, que abre o menu **Conta** com **Sair**. Missas abertas e Trocas ficam nas abas de baixo.
 - **Trocas abertas:** pedidos de troca de outras pessoas (data, local, função e quem pediu). **Aceitar** pede confirmação e avisa que a presença já fica confirmada. Os erros aparecem em primeira pessoa ("Você já está escalado em uma missa com horário próximo."). Se a troca mudou enquanto a pessoa olhava, a lista é atualizada. Ao voltar, a escala é recarregada.
 - **Missas abertas:** lista as missas livres futuras em que a pessoa ainda não está (data, local). **Entrar na escala** escala a pessoa na hora ("Você entrou na escala."). Se a missa mudou enquanto a pessoa olhava (já não é livre, já começou, já está nela), a mensagem aparece e a lista é recarregada. Vazio: "Nenhuma missa aberta no momento."
 - **Pessoas:** lista com nome e papel; menu para ativar/desativar e para tornar administrador ou coroinha. Desativar e mudar o papel pedem confirmação. Quem está **inativo** tem também **Apagar** no menu: a confirmação ("Apagar pessoa?") avisa que somem o acesso, a escala e as trocas e que **não dá para desfazer**. Erros do banco (último administrador, escalações futuras, pessoa ativa) aparecem traduzidos em aviso, e a lista só recarrega se deu certo. Conferido no navegador em 28/11 com uma pessoa de teste.
-- **Administração:** menu com **Convites**, **Locais**, **Missas**, **Pendências em atraso** e **Pessoas**. Só administradores veem o botão; o banco confere o papel em cada ação.
+- **Administração:** menu com **Convites**, **Locais**, **Missas**, **Pendências em atraso** e **Pessoas**. Só administradores veem a aba **Admin**; o banco confere o papel em cada ação.
 - **Pendências em atraso:** consulta `pendentes_em_atraso` pelo `EscalaRepository`, sem enviar horário do aparelho: a RPC usa `now()` do banco. Mostra nome, função e horário da missa; contempla carregamento, lista vazia, erro com nova tentativa, atualização pelo botão e gesto de puxar para atualizar. A janela é inclusiva no limite de duas horas antes e termina imediatamente antes do início da missa. A autorização é conferida no banco por `eh_admin()`; a tela não substitui a proteção da RPC.
 - **Convites:** a opção "Menor de idade (exige o nome do responsável)" vem **marcada**; desmarcar gera um convite de adulto. O código aparece uma única vez (vale 7 dias) com o botão **Copiar código**.
 - **Locais:** lista em ordem alfabética, campo **Nome do local** e botão **Adicionar local**. Nome em branco é recusado na tela; nome repetido mostra "Já existe um local com esse nome." e mantém o que foi digitado. O nome não diferencia maiúsculas. Cada local tem um menu **⋮** (dica "Opções de {nome}") com **Renomear** (diálogo já com o nome atual; nome em branco avisa e não chama o banco) e **Remover** (pede confirmação). Os erros aparecem em aviso na parte de baixo ("Já existe um local com esse nome.", "Este local tem missas cadastradas e não pode ser removido.") e a lista só recarrega se deu certo. Conferido no navegador em 27/11: renomear, nome repetido só com outra caixa, remover sem missas e remover com missa.
@@ -441,16 +454,26 @@ Os testes 013, 015, 016, 020, 021 e 022 usam um ajudante temporário, `pg_temp.t
 - **Escala da missa:** tocar na linha de uma missa abre `EscalaMissaPage`. A tela mostra data, horário e local, lista os escalados com nome e função e permite atualizar a lista. O cabeçalho da lista mostra a quantidade de participantes (com singular/plural); o cartão da missa separa visualmente data/horário e local. Quando não há ninguém escalado, aparece um estado vazio explicativo. A lista de quem pode ser escalado inclui também os administradores. **Adicionar coroinha** consulta os coroinhas e as escalações atuais, exclui da seleção quem já está naquela missa e abre um formulário com seleção de pessoa e campo de função livre. A função é obrigatória e tem espaços das pontas removidos. Ao salvar, chama `escalar` e recarrega a lista. A remoção usa o id da escalação, pede confirmação e chama `desescalar`; em caso de sucesso, a lista é recarregada. Os erros de regra do banco são apresentados na tela. A proteção contra repetição na mesma missa, conflito de horário, coroinha inativo e missa já iniciada continua sendo responsabilidade das funções do banco.
 - **Validação manual das fatias 5f e 5g:** você confirmou que a navegação da lista de missas para a escala abre corretamente; o formulário carrega e permite selecionar coroinha e função; uma escalação de teste foi gravada e apareceu com nome/função; ao removê-la e confirmar, desapareceu da lista. Depois do refinamento visual, `flutter analyze` terminou sem problemas. As operações de adicionar e remover já haviam sido conferidas manualmente; a última alteração foi visual e o contador deriva da lista carregada. O teste unitário de `EscaladoNaMissa` também passou. Não registrar como executado um `flutter test` completo desta fatia, pois isso não foi confirmado nesta etapa.
 
-### 8.4 Testes do app (264)
+### 8.4 Testes do app (332)
 
 | Arquivo | Rótulos | O que cobre |
 |---|---|---|
-| `raiz_test.dart` | R1 a R14 | Carregando, login, convite, escala, erro, troca de tela, sair, botão Administração (só administrador), **Tentar de novo** depois de uma falha (R12 a R14) |
+| `raiz_test.dart` | R1 a R14 | Carregando, login, convite, escala (procura a `MinhaEscalaPage` pelo tipo), erro, troca de tela, sair (pelo menu Conta), aba Admin (só administrador), **Tentar de novo** depois de uma falha (R12 a R14) |
+| `tema_test.dart` | TE1 a TE8 | Cores e tema (esquema, fundo, botões, barra de baixo, cartões) |
+| `fontes_test.dart` | FT1 a FT7 | Nunito e Fraunces declaradas e usadas nos estilos |
+| `cartao_de_missa_test.dart` | CD1 a CD8 | Bloco da data, hora, local, etiquetas e rodapé |
+| `casa_page_test.dart` | CS1 a CS9 | Barra de baixo, aba Admin só para administrador, troca de aba |
+| `login_page_test.dart` | LG1 a LG8 | Nome, frase, botão, dica, logo, faixa amarela, botão azul-marinho e tela pequena (320 px) |
+| `estado_vazio_test.dart` | EV1 a EV8 | Círculo do ícone, título em Fraunces, conteúdo extra, ação e tela baixa |
+| `largura_maxima_test.dart` | LM1 a LM6 | 600 px em tela larga, tudo em tela estreita, centralizado, altura cheia e fundo creme |
+| `nome_test.dart` | NM1 a NM5 | `primeiroNome` e `inicialDoNome` (os rótulos repetem os da nova missa: renomear para NO1 a NO5 se confundir) |
+| `saudacao_test.dart` | SD1 a SD5 | Saudação com o primeiro nome, inicial no menu Conta, falha do nome sem quebrar a tela, Sair, nome pedido uma vez |
+| `cartao_de_linha_test.dart` | CL1 a CL7 | Título, descrição opcional, quadradinho do ícone, toque, item à direita, `ListTile` por dentro e negrito |
 | `convite_page_test.dart` | V1 a V9 | Campos, envio, validação, erro de regra, progresso, outra conta |
 | `item_escala_test.dart` | M1 a M10 | Leitura do JSON, status, troca aberta (e o id dela), ordenação, prazo, id da missa (M9) e marca de auto-escalada (M10) |
 | `troca_disponivel_test.dart` | TD1 a TD5 | Leitura, sem os próprios pedidos, sem missas começadas, ordenação |
 | `formatacao_test.dart` | F1 a F3 | Formato da data |
-| `minha_escala_page_test.dart` | P1 a P39 | Lista, confirmar, prazo, pedir e cancelar troca, ir para as trocas abertas, botão Administração, erros, sair; **Missas abertas** (P27, P28); **Sair da escala**: botão só para quem se escalou, confirmação, sair e recarregar, "Agora não", erro de regra (P29 a P34); **guarda** da recarga que falha rápido (P35); **missa em andamento** mostra a etiqueta no lugar dos botões (P36, P37) e guardas (P38, P39) |
+| `minha_escala_page_test.dart` | P1 a P41 (sem P22 a P26, que passaram para a moldura: CS1 a CS9) | Lista, confirmar, prazo, pedir e cancelar troca, ir para as trocas abertas, botão Administração, erros, sair; **Missas abertas** (P27, P28); **Sair da escala**: botão só para quem se escalou, confirmação, sair e recarregar, "Agora não", erro de regra (P29 a P34); **guarda** da recarga que falha rápido (P35); **missa em andamento** mostra a etiqueta no lugar dos botões (P36, P37) e guardas (P38, P39) |
 | `trocas_disponiveis_page_test.dart` | TP1 a TP13 | Lista, aviso de aceite, mensagens em primeira pessoa, atualização, bloqueio do botão, **guarda** da recarga que falha rápido (TP13) |
 | `admin_page_test.dart` | AD1 a AD6 | Menu da administração; abrir Convites, Locais e Missas; abrir Pendências em atraso; abrir Pessoas |
 | `pendencia_em_atraso_test.dart` | PE1 a PE4 | Conversão do JSON, horário local e ordenação das pendências |
@@ -472,7 +495,7 @@ Os testes 013, 015, 016, 020, 021 e 022 usam um ajudante temporário, `pg_temp.t
 | `missas_page_test.dart` | MP1 a MP18 | Lista (horário e local), vazio, indicador de carga, falha ao carregar com "Tentar de novo", botão Adicionar missa; menu Editar e Remover, edição (local e horário atuais, novo horário, sem mudar nada, conflito de horário), remoção (confirmação, confirmar, Voltar, missa com escalados, erro genérico) e **guarda**: se só a recarga falhar, não diz que a remoção falhou; missa livre aparece marcada na lista e a chave chega pronta à edição (MP17, MP18) |
 | `nova_missa_page_test.dart` | NM1 a NM17 | Campos, horário escolhido, avisos (sem local, sem data), salvar com horário e local e fechar, erro de regra, erro genérico, bloqueio do botão, sem locais, falha ao carregar locais, o caminho completo a partir da lista, e **o seletor de data e hora recebe o horário atual** (o da missa ao editar; nada ao criar; o último escolhido ao escolher de novo); a chave **Escala livre** (criar e editar) vai para o repositório (NM15, NM16); o calendário começa em hoje (NM17) |
 
-**Rodar:** `cd escala_app && flutter test`. O total confirmado no terminal em 28/11/2026 foi de **264 testes aprovados**. Histórico: 150 (20/11) → 160 (tela de escala da missa, EQ1 a EQ15, e retirada do teste do fake) → 182 (Pessoas) → 188 → 200 (Missas abertas e escala livre) → 208 (Sair da escala: M9, M10 e P29 a P34; eu anunciei 209 por erro de conta, e vale o que o comando informa, lição 13) → 211 (guardas P35, TP13 e AB11) → 215 (PA6 e ME1 a ME3) → 218 (R12 a R14) → 220 (EQ13, EQ16 e EQ17 com a função opcional) → 228 (ordem sem acentos: LC4, PS5, EM4 e OR1 a OR5) → 236 (passado e missa em andamento: JM1 a JM3, P36 a P39 e NM17; previ 234 e o comando mostrou 236: vale o que o comando informa) → 246 (renomear e remover local: LO10 a LO19, previsão certa desta vez) → 254 (apagar pessoa: PG18 a PG25; a previsão do núcleo, 75, errou por um: eram 74) → 261 (mensagem do dia: MD1 a MD4 e MV1 a MV3) → **264** (a mensagem também no fim da lista: MV4 a MV6). A contagem correta da rodada foi: **144 testes já existentes + PA1 a PA5 (cinco testes da tela de pendências) + AD5 (um teste adicional do menu administrativo) = 150**. Os testes foram construídos e executados durante o desenvolvimento conjunto; não há cinco testes pendentes de identificação. A tabela resume os grupos e rótulos, enquanto o total oficial é o informado pelo comando completo.
+**Rodar:** `cd escala_app && flutter test`. O total confirmado no terminal em 20/12/2026 foi de **332 testes aprovados**. Histórico: 150 (20/11) → 160 (tela de escala da missa, EQ1 a EQ15, e retirada do teste do fake) → 182 (Pessoas) → 188 → 200 (Missas abertas e escala livre) → 208 (Sair da escala: M9, M10 e P29 a P34; eu anunciei 209 por erro de conta, e vale o que o comando informa, lição 13) → 211 (guardas P35, TP13 e AB11) → 215 (PA6 e ME1 a ME3) → 218 (R12 a R14) → 220 (EQ13, EQ16 e EQ17 com a função opcional) → 228 (ordem sem acentos: LC4, PS5, EM4 e OR1 a OR5) → 236 (passado e missa em andamento: JM1 a JM3, P36 a P39 e NM17; previ 234 e o comando mostrou 236: vale o que o comando informa) → 246 (renomear e remover local: LO10 a LO19, previsão certa desta vez) → 254 (apagar pessoa: PG18 a PG25; a previsão do núcleo, 75, errou por um: eram 74) → 261 (mensagem do dia: MD1 a MD4 e MV1 a MV3) → 264 (a mensagem também no fim da lista: MV4 a MV6) → 279 (tema e fontes: TE1 a TE8 e FT1 a FT7) → 287 (cartão de missa: CD1 a CD8) → 293 (barra de baixo: CS1 a CS9, P40 e P41, menos P22 a P26; os 6 do `raiz_test` foram ajustados) → 301 (login: LG1 a LG8) → 309 (telas vazias: EV1 a EV8) → 315 (largura máxima: LM1 a LM6) → 325 (nome e saudação: NM1 a NM5 e SD1 a SD5) → **332** (cartões de lista: CL1 a CL7). Em todo o redesenho as previsões de total bateram com o comando. A contagem correta da rodada foi: **144 testes já existentes + PA1 a PA5 (cinco testes da tela de pendências) + AD5 (um teste adicional do menu administrativo) = 150**. Os testes foram construídos e executados durante o desenvolvimento conjunto; não há cinco testes pendentes de identificação. A tabela resume os grupos e rótulos, enquanto o total oficial é o informado pelo comando completo.
 
 ### 8.5 Como abrir o app
 
@@ -702,6 +725,7 @@ Com o app aberto como administrador:
 3. No painel da Cloudflare, abra o projeto `servir-ao-altar` e envie de novo a pasta **`build/web`** (só ela, com o `index.html` na raiz).
 4. Quem já instalou o app pode precisar fechar e reabrir uma vez (cache do PWA).
 5. Banco: uma migration nova entra **primeiro** no `escala-dev` (com o teste), depois no `escala-prod`.
+6. Conferir que `assets/imagens/logo.jpg` e `assets/fonts/` estão no projeto (o `pubspec.yaml` declara os dois): sem eles, a logo vira um ícone de igreja e as fontes caem na padrão.
 
 ### 10.8 Montar um banco novo do zero
 
@@ -709,6 +733,16 @@ Com o app aberto como administrador:
 2. Juntar as migrations em ordem: `cat supabase/migrations/*.sql > escala_completo.sql` (o nome começa com a data; **não versionar** o arquivo gerado, ele fica velho). Colar no SQL Editor.
 3. Configurar o login (9.1b), entrar uma vez e criar o administrador (10.3).
 4. Rodar a auditoria (A1 a A6) e, **no máximo**, o teste 023 (só lê o catálogo). **Não rodar os outros testes** em produção (lição 36).
+
+### 10.9 Exportar os dados (rotina)
+
+O plano gratuito do Supabase não tem backup diário e pausa o projeto por inatividade; por isso exportamos os dados do `escala-prod` de tempos em tempos (sugestão: **toda semana**, e antes de qualquer migration).
+
+1. No painel do `escala-prod`, abrir o **SQL Editor** e colar `supabase/scripts/exportar_dados.sql` (só leitura; não altera nada).
+2. Rodar e copiar o resultado: uma linha por tabela, em JSON (`perfis` com e-mail, `dados_responsavel`, `locais`, `missas`, `escalacoes`, `trocas` e `exportado_em`).
+3. Guardar o arquivo num lugar **privado**. Ele contém dados pessoais (incluindo responsáveis de menores): **nunca** vai para o Git nem para o grupo de WhatsApp.
+
+Ainda não existe script de restauração a partir desse arquivo; se um dia precisar, escreve-se com o arquivo na mão (item opcional da seção 12).
 
 ---
 
@@ -728,13 +762,15 @@ Com o app aberto como administrador:
 
 **Revisão de 28/11/2026 (produção).** Criado o `escala-prod` (migrations 1 a 24, auditoria sem achados antes da 24), login do Google ligado, administrador criado e app publicado em `https://servir-ao-altar.pages.dev`; instalado e usado num Android. **Achado no caminho:** a Minha escala mostrou "Não foi possível carregar a sua escala" no prod; o Supabase respondeu `42501 permission denied for table escalacoes`, porque nenhuma migration dava `grant` nas tabelas (o dev antigo dava por padrão). Corrigido pela **migration 24** e pelo **teste 023** (PT1 a PT3); o **010** passou a aceitar "negado por permissão" em L5a e L5c. Conferido por você: vermelho no dev (`FALHOU [PT2]`), verde depois, 023 e 010 nos dois projetos, app normal no prod. Foi também no caminho que o selo da Netlify cobriu o botão (decisão 41).
 
+**Revisão de 7/12/2026 (coordenador).** O coordenador entrou no endereço publicado, foi promovido a administrador por você e **instalou o app na tela inicial do iPhone**, com o login do Google funcionando no app instalado. Isso fecha o teste de iPhone que estava em "Adiado" (login e instalação); notificações no iPhone continuam por fazer (exigem o app instalado e iOS 16.4 ou mais novo).
+
+**Revisão de 20/12/2026 (visual novo).** Entraram, em ordem: tema e fontes, cartão de missa nas três telas, barra de navegação (`CasaPage`), login com a logo, telas vazias (`EstadoVazio`), largura máxima, saudação com `meuNome()` e cartões na Administração e nas listas. Conferido por você: `dart format`, `dart analyze`, `flutter analyze` e **332 testes** a cada passo, e cada tela vista no navegador. **Achados no caminho:** (1) o `fontes_test` precisou do import do `material_ui` (erro meu); (2) o P34 e seis testes do `raiz_test` procuravam o texto antigo ("Minha escala" apareceu duas vezes, a hora mudou de formato e o Sair foi para o menu) e foram ajustados, trocando a busca por texto pela busca por tipo (lição 37); (3) o teste de tela pequena (LG8) achou um estouro real no botão do login (lição 38); (4) a logo é um JPEG quadrado de fundo branco e os cantos apareciam fora do círculo, coisa que nenhum teste vê (lição 39). Não houve migration nova nem mudança no `escala-prod`; **a versão nova ainda precisa ser publicada** (receita 10.7).
+
 ### Alta prioridade (antes de usar com a turma)
 
 | Item                          | Detalhe                                                                                                                                                                                                                                     |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Teste do Family Link**      | Nenhuma conta de menor supervisionada foi testada. Fazer no **piloto**, com o responsável presente. Plano B: login por e-mail e senha.                                                                                                      |
-| **Rotina de exportação de dados** | O plano gratuito do Supabase não tem backup diário e pausa por inatividade. Definir como exportar os dados do `escala-prod` e com que frequência.                                                                                                |
-| **Primeiro acesso do coordenador** | O coordenador entra uma vez no endereço publicado (cai na tela de convite) e você o promove a administrador, ou gera um convite. Conferir antes o status do app no Google (Público-alvo). |
 
 ### No piloto (conferir com a turma)
 
@@ -747,6 +783,9 @@ Nenhum item. (A limpeza da hospedagem e a conferência do `escala-prod` foram fe
 ### Aceito por ora (conhecido, sem plano de correção)
 
 - **Logo:** o arco do logo diz "Paróquia de São Vicente **férre**"; o nome do santo é **Ferrer**. Foi um erro de quem desenhou; **decidido em 28/11/2026 manter assim**. Se mudar de ideia, refazer os seis arquivos de ícone a partir da imagem corrigida.
+- O Fraunces **itálico** não está empacotado: a mensagem do dia usa a inclinação sintética do Flutter (decisão 44).
+- A saudação só aparece na Minha escala; as outras abas têm título simples.
+- Os rótulos NM1 a NM5 do `nome_test.dart` repetem os da nova missa.
 - Dois administradores se rebaixando ao mesmo tempo podem causar um *deadlock* raro (o Postgres derruba um deles com erro; nada se corrompe).
 - A lista mostra o indicador de carga ao recarregar depois de uma ação (cosmético).
 - O app não avisa antes que aceitar uma troca vai conflitar com a sua escala: você descobre ao tocar em **Aceitar** (o banco bloqueia e a mensagem explica).
@@ -765,6 +804,8 @@ Nenhum item. (A limpeza da hospedagem e a conferência do `escala-prod` foram fe
 | "Matriz" e "matriz" contam como diferentes | Índice sem caixa (migration 21) |
 | Notificações | Passaram para **Adiado de propósito** |
 | Apagar um coroinha (LGPD) | `apagar_pessoa` e **Apagar** na tela Pessoas (migration 23) |
+| Rotina de exportação de dados | `exportar_dados.sql` e a receita 10.9 (você já rodou) |
+| Visual das telas | Redesenho completo em 20/12/2026 (decisões 44 a 47) |
 | Todo membro vê os nomes de todos | Combinado com os responsáveis em 27/11 (decisão 36) |
 | Formatação (`dart format`) | Rodado e commitado em 27/11 |
 | Publicar o app (HTTPS) | Cloudflare Pages, `https://servir-ao-altar.pages.dev`, testado no Android (decisão 41) |
@@ -773,7 +814,7 @@ Nenhum item. (A limpeza da hospedagem e a conferência do `escala-prod` foram fe
 
 ### Adiado de propósito
 
-iPhone (login em app instalado precisa de teste num aparelho real), Google Play e App Store, e **notificações** (push: aviso ao coordenador a 2h da missa, avisos de troca e de mudança de horário).
+Google Play e App Store, e **notificações** (push: aviso ao coordenador a 2h da missa, avisos de troca e de mudança de horário).
 
 ---
 
@@ -786,9 +827,11 @@ Ordem combinada:
 3. **Área do administrador no app**, em partes: ~~entrada da área e **gerar convite**~~ **feito**; ~~**locais**~~ **feito**; **missas**: ~~listar~~ **feito**, ~~criar~~ **feito**, ~~**editar e remover**~~ **feito**; ~~**escalar e desescalar por missa**~~ **feito e conferido manualmente**; ~~**pendências em atraso**~~ **feito: RPC, tela, menu e testes; tela conferida no app com a conta administradora**; ~~**gestão de pessoas**~~ **feito**; ~~**escala livre** (administrador libera, coroinha entra e sai)~~ **feito**. ~~editar e remover local~~ **feito** (migrations 21 e 22).
 4. ~~**Publicar o PWA**~~ **feito** (28/11/2026). Falta o **piloto** com poucas famílias (inclui o teste do Family Link, o aceite simultâneo e o primeiro acesso do coordenador).
 5. **Fase 2:** notificações.
-6. **Depois:** iPhone e lojas, se fizer sentido.
+6. **Depois:** lojas, se fizer sentido. (O iPhone já funciona como PWA; ver 7/12/2026.)
 
-**Concluído em 28/11/2026 (produção):** `escala-prod`, login do Google, migration 24 (permissões das tabelas) com o teste 023, e o app publicado na Cloudflare Pages, instalado num Android. Sobram da lista Alta: a rotina de exportação, o primeiro acesso do coordenador e o piloto com o teste do Family Link.
+**Concluído em 20/12/2026 (visual novo):** tema, fontes, cartão de missa, barra de baixo, login, telas vazias, largura máxima, saudação e cartões de lista (decisões 44 a 47), 332 testes do app. Sobram: **publicar a versão nova** (receita 10.7), o **piloto** com o teste do Family Link e o aceite simultâneo (ambos adiados por você) e, depois, as **notificações** (Web Push com chaves VAPID, uma Edge Function e uma tabela de envios no banco; o lembrete de 2h antes usa o `pg_cron`; no iPhone só funciona com o app instalado e iOS 16.4 ou mais novo).
+
+**Concluído em 28/11/2026 (produção):** `escala-prod`, login do Google, migration 24 (permissões das tabelas) com o teste 023, e o app publicado na Cloudflare Pages, instalado num Android. Em 7/12/2026 o coordenador entrou, foi promovido a administrador e instalou o app no iPhone. Sobram da lista Alta: a rotina de exportação, o primeiro acesso do coordenador e o piloto com o teste do Family Link.
 
 **Concluído em 28/11/2026 (identidade do PWA):** nome **Servir ao Altar**, logo da paróquia como ícone, cores, `manifest.json` e `index.html` (conferidos no build de produção) e o nome trocado no código. Falta, da lista Alta: `escala-prod`, publicar (HTTPS) e o piloto.
 
@@ -863,6 +906,9 @@ Ordem combinada:
 34. **Quem nega por permissão também nega.** Com os `grant` tirados, testes que esperavam "0 linhas afetadas" (L5a, L5c) passaram a receber `insufficient_privilege`. Os dois resultados provam a mesma coisa (nada foi alterado); o teste aceita ambos, como o L3 já fazia.
 35. **Leia o que a hospedagem injeta antes de publicar.** O plano grátis novo da Netlify coloca um selo flutuante que cobriu o botão principal no celular. Escolher a hospedagem olhando também o que ela acrescenta à página, e testar o app instalado num aparelho real.
 36. **Teste que cria usuários não roda em produção.** O 010 cria perfis e usuários de teste e os apaga no fim; só o 023 (leitura do catálogo) é seguro no prod. Em 28/11 eu pedi o 010 nos dois projetos; deu certo e se limpou, mas a regra continua. Quando um teste tiver de ser rodado no prod, ele deve ser **somente leitura**.
+37. **Teste que procura texto único quebra quando o texto aparece de novo.** Ao pôr a barra de baixo, "Minha escala" passou a existir duas vezes (título e rótulo da aba) e seis testes do `raiz_test` falharam sem que nada estivesse errado. Para saber **qual tela** está aberta, procure pelo **tipo** (`find.byType(MinhaEscalaPage)`); deixe a busca por texto para o que o usuário lê.
+38. **Teste de tela pequena acha defeito de verdade.** O LG8 (320 px) mostrou o botão do login estourando 94 px: a linha do botão não podia quebrar. Corrigido com `Flexible` no texto. Vale um teste de tela estreita em toda tela nova com botões largos.
+39. **Teste verde não é tela bonita.** A logo (JPEG quadrado de fundo branco) passou em todos os testes, mas mostrava os cantos do quadrado fora do círculo; só apareceu no navegador. Cada passo visual termina com **olhar a tela**, em tela de celular e em janela larga.
 
 ---
 
@@ -926,7 +972,7 @@ Ordem combinada:
 
 ### 16.3 Testes do app Flutter
 
-Veja a tabela da seção 8.4 (264 testes, incluindo PS, PG, AB, EQ, PA, ME, OR, JM, LO, MD, MV e as séries novas de M, P, MP, NM, R e AD).
+Veja a tabela da seção 8.4 (332 testes, incluindo PS, PG, AB, EQ, PA, ME, OR, JM, LO, MD, MV e as séries novas de M, P, MP, NM, R e AD; mais TE, FT, CD, CS, LG, EV, LM, SD e CL do visual novo).
 
 ### 16.4 Outros arquivos
 
@@ -939,6 +985,9 @@ Veja a tabela da seção 8.4 (264 testes, incluindo PS, PG, AB, EQ, PA, ME, OR, 
 | `web/manifest.json` | Identidade do PWA: nome "Servir ao Altar", nome curto "Altar", `pt-BR`, cores (`#FFD213` e branco) e os quatro ícones |
 | `web/index.html` | `lang="pt-BR"`, título, descrição, `theme-color` e o ícone do iPhone (`icons/apple-touch-icon.png`). Manter o `<base href="$FLUTTER_BASE_HREF">` e o `flutter_bootstrap.js`: o `flutter build` precisa deles |
 | `web/icons/` e `web/favicon.png` | `Icon-192`, `Icon-512`, `Icon-maskable-192`, `Icon-maskable-512`, `apple-touch-icon` e o favicon (torre), todos feitos a partir do logo da paróquia |
+| `supabase/scripts/exportar_dados.sql` | Exporta os dados do `escala-prod` em JSON (só leitura; contém dados pessoais, não versionar o resultado). Receita 10.9 |
+| `assets/fonts/` | Nunito (Regular, SemiBold, Bold, ExtraBold) e Fraunces (SemiBold, Bold), declaradas no `pubspec.yaml` |
+| `assets/imagens/logo.jpg` | A logo da paróquia usada no login (recortada em círculo no app) |
 | `supabase/scripts/auditoria_seguranca.sql` | Seis consultas só de leitura (rodar uma por vez) que conferem a segurança do banco; o esperado de cada uma está na seção 6.5 |
 
 ---
