@@ -6,6 +6,7 @@ import 'locais_page.dart';
 import 'missas_page.dart';
 import 'pendencias_em_atraso_page.dart';
 import 'pessoas_page.dart';
+import 'cartao_de_linha.dart';
 
 /// O menu da área de administração. Cada item abre uma tela; novos itens
 /// entram aqui conforme as telas ficam prontas.
@@ -22,60 +23,59 @@ class AdminPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Administração')),
       body: ListView(
+        padding: const EdgeInsets.all(16),
         children: [
-          ListTile(
-            leading: const Icon(Icons.vpn_key_outlined),
-            title: const Text('Convites'),
-            subtitle: const Text('Gerar o código de acesso de um coroinha'),
+          CartaoDeLinha(
+            icone: Icons.vpn_key_outlined,
+            titulo: 'Convites',
+            subtitulo: 'Gerar o código de acesso de um coroinha',
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
+            aoTocar: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => ConvitesPage(repositorio: repositorio),
               ),
             ),
           ),
-          ListTile(
-            leading: const Icon(Icons.church_outlined),
-            title: const Text('Locais'),
-            subtitle: const Text('Igrejas e capelas onde há missa'),
+          CartaoDeLinha(
+            icone: Icons.church_outlined,
+            titulo: 'Locais',
+            subtitulo: 'Igrejas e capelas onde há missa',
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
+            aoTocar: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => LocaisPage(repositorio: repositorio),
               ),
             ),
           ),
-          ListTile(
-            leading: const Icon(Icons.event_outlined),
-            title: const Text('Missas'),
-            subtitle: const Text('Horários e locais das próximas missas'),
+          CartaoDeLinha(
+            icone: Icons.event_outlined,
+            titulo: 'Missas',
+            subtitulo: 'Horários e locais das próximas missas',
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
+            aoTocar: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => MissasPage(repositorio: repositorio),
               ),
             ),
           ),
-          ListTile(
-            leading: const Icon(Icons.warning_amber_outlined),
-            title: const Text('Pendências em atraso'),
-            subtitle: const Text(
-              'Coroinhas que ainda não confirmaram presença no prazo',
-            ),
+          CartaoDeLinha(
+            icone: Icons.warning_amber_outlined,
+            titulo: 'Pendências em atraso',
+            subtitulo: 'Coroinhas que ainda não confirmaram presença no prazo',
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
+            aoTocar: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) =>
                     PendenciasEmAtrasoPage(repositorio: repositorio),
               ),
             ),
           ),
-          ListTile(
-            leading: const Icon(Icons.people_outline),
-            title: const Text('Pessoas'),
-            subtitle: const Text('Ativar, desativar e mudar o papel'),
+          CartaoDeLinha(
+            icone: Icons.people_outline,
+            titulo: 'Pessoas',
+            subtitulo: 'Ativar, desativar e mudar o papel',
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
+            aoTocar: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => PessoasPage(repositorio: repositorio),
               ),

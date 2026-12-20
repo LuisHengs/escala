@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/escala_repository.dart';
 import '../data/pessoa.dart';
 import '../mensagem_de_erro.dart';
+import 'cartao_de_linha.dart';
 
 /// (Administrador) As pessoas cadastradas, com papel e situação. Cada uma tem
 /// um menu para ativar/desativar e para mudar o papel.
@@ -156,15 +157,15 @@ class _PessoasPageState extends State<PessoasPage> {
             return const Center(child: Text('Nenhuma pessoa cadastrada.'));
           }
           return ListView(
+            padding: const EdgeInsets.all(16),
             children: [
               for (final pessoa in pessoas)
-                ListTile(
-                  leading: const Icon(Icons.person_outline),
-                  title: Text(pessoa.nome),
-                  subtitle: Text(
-                    '${pessoa.administrador ? 'Administrador' : 'Coroinha'}'
-                    '${pessoa.ativo ? '' : ' · Inativo'}',
-                  ),
+                CartaoDeLinha(
+                  icone: Icons.person_outline,
+                  titulo: pessoa.nome,
+                  subtitulo:
+                      '${pessoa.administrador ? 'Administrador' : 'Coroinha'}'
+                      '${pessoa.ativo ? '' : ' · Inativo'}',
                   trailing: PopupMenuButton<String>(
                     tooltip: 'Ações da pessoa',
                     onSelected: (acao) => _aoEscolher(pessoa, acao),

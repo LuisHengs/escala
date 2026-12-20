@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/escala_repository.dart';
 import '../data/local.dart';
 import '../mensagem_de_erro.dart';
+import 'cartao_de_linha.dart';
 
 enum _AcaoDoLocal { renomear, remover }
 
@@ -222,11 +223,12 @@ class _LocaisPageState extends State<LocaisPage> {
                   return const Center(child: Text('Nenhum local cadastrado.'));
                 }
                 return ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                   children: [
                     for (final local in locais)
-                      ListTile(
-                        leading: const Icon(Icons.church_outlined),
-                        title: Text(local.nome),
+                      CartaoDeLinha(
+                        icone: Icons.church_outlined,
+                        titulo: local.nome,
                         trailing: PopupMenuButton<_AcaoDoLocal>(
                           tooltip: 'Opções de ${local.nome}',
                           onSelected: (acao) {

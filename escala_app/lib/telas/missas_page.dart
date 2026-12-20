@@ -6,6 +6,7 @@ import '../data/missa_cadastrada.dart';
 import 'nova_missa_page.dart';
 import 'escala_missa_page.dart';
 import '../mensagem_de_erro.dart';
+import 'cartao_de_linha.dart';
 
 /// (Administrador) As próximas missas cadastradas, com o horário e o local.
 class MissasPage extends StatefulWidget {
@@ -154,18 +155,16 @@ class _MissasPageState extends State<MissasPage> {
             );
           }
           return ListView(
-            padding: const EdgeInsets.only(bottom: 88),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
             children: [
               for (final missa in missas)
-                ListTile(
-                  leading: const Icon(Icons.event_outlined),
-                  title: Text(formatarDataMissa(missa.inicio)),
-                  subtitle: Text(
-                    missa.escalaLivre
-                        ? '${missa.localNome} · Escala livre'
-                        : missa.localNome,
-                  ),
-                  onTap: () => _abrirEscala(missa),
+                CartaoDeLinha(
+                  icone: Icons.event_outlined,
+                  titulo: formatarDataMissa(missa.inicio),
+                  subtitulo: missa.escalaLivre
+                      ? '${missa.localNome} · Escala livre'
+                      : missa.localNome,
+                  aoTocar: () => _abrirEscala(missa),
                   trailing: PopupMenuButton<String>(
                     tooltip: 'Ações da missa',
                     onSelected: (acao) {
